@@ -236,6 +236,24 @@ a.tl{color:var(--acc2);text-decoration:underline;text-decoration-color:rgba(53,2
 .tbl td{padding:8px 10px 8px 0;border-top:1px solid var(--line);vertical-align:top}
 .tbl td:first-child{color:var(--fg);font-weight:600;width:38%}
 
+/* ---------- Versiones anteriores ---------- */
+.verpick{margin:2px 0 12px;padding:12px;border:1px solid var(--line);border-radius:11px;background:var(--panel2)}
+.verpick label{display:block;margin-bottom:8px;font-size:13.5px;font-weight:700;color:var(--fg)}
+.selwrap{position:relative}
+.selwrap svg{position:absolute;right:13px;top:50%;margin-top:-6px;color:var(--acc2);pointer-events:none}
+.verpick select{
+  width:100%;padding:11px 36px 11px 12px;background:var(--panel);border:1px solid rgba(53,208,232,.45);border-radius:10px;
+  color:var(--fg);font:inherit;font-size:16px;-webkit-appearance:none;appearance:none;cursor:pointer;
+}
+.verpick p{margin:9px 0 0;font-size:12.5px;line-height:1.45;color:var(--dim)}
+.oldbar{
+  display:flex;align-items:center;gap:12px;margin:2px 0 14px;padding:11px 12px;
+  border:1px solid var(--gold);border-radius:12px;background:var(--panel2);font-size:13px;line-height:1.4;color:var(--fg2);
+}
+.oldbar span{flex:1;min-width:0}
+.oldbar b{color:var(--gold)}
+.oldbar button{flex:0 0 auto;padding:8px 12px;border:1px solid var(--gold);border-radius:999px;color:var(--gold);font-size:12.5px;font-weight:600}
+
 footer{color:var(--on-page-dim);font-size:12px;text-align:center;padding:26px 8px 6px;line-height:1.7}
 footer a{color:var(--on-page);text-decoration:underline;text-underline-offset:3px}
 
@@ -286,6 +304,7 @@ footer a{color:var(--on-page);text-decoration:underline;text-underline-offset:3p
 </header>
 
 <main>
+  <div class="oldbar" id="oldbar" role="status" hidden></div>
   <div class="count" id="count"></div>
   <div id="app"><p class="empty">Cargando herramientas…</p></div>
   <noscript><p class="empty">Esta página necesita JavaScript. El listado completo está en el archivo README.md del repositorio.</p></noscript>
@@ -302,10 +321,14 @@ footer a{color:var(--on-page);text-decoration:underline;text-underline-offset:3p
    Para añadir o corregir una herramienta, edita README.md respetando el
    formato de cada línea:
    - ★ [Nombre](https://web-oficial) — qué hace. Ejemplo: uso real. Gratis: límite · Registro: sí/no · Sube archivos o Local
+   VERSIONES: al publicar una versión nueva, guarda también una copia del
+   README en versiones/vX.Y.md. El desplegable de «Registro de cambios» se
+   rellena solo con las versiones que figuran en ese apartado.
    ========================================================================= */
 const REPO = 'manelferrerg/recursos';
 const SUGGEST_EMAIL = 'fmanel15@hotmail.com';
 const SOURCE = 'README.md';
+const VERDIR = 'versiones/';
 
 /* ---------- utilidades ---------- */
 const $ = id => document.getElementById(id);
@@ -488,6 +511,44 @@ function build(text){
   GUIDE.forEach((g, i) => { g.i = i; g.hay = norm(g.title + ' ' + g.lines.join(' ')); });
 }
 
+/* ---------- versiones anteriores ----------
+   Solo cambia lo que ve quien usa el desplegable; no se guarda nada y al
+   recargar vuelve la versión actual. */
+let VERS = [], CURV = '';            // versiones publicadas · la que se está viendo ('' = actual)
+const MESES = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+const fecha = iso => { const [a, m, d] = iso.split('-'); return `${+d} de ${MESES[m - 1]} de ${a}`; };
+const corta = iso => fecha(iso).replace(/ de /g, ' ').replace(/ ([a-z]{3})[a-z]+ /, ' $1 ');
+const isLog = g => norm(g.title).startsWith('registrodecambios');
+function readVersions(){
+  const g = GUIDE.find(isLog);
+  VERS = (g ? g.lines : []).map(l => l.match(/^\s*-\s+(\d{4}-\d\d-\d\d)\s+[—–]\s+(v[\d.]+)\s+[—–]/)).filter(Boolean)
+    .map((m, i) => ({date:m[1], v:m[2], key:i ? m[2] : ''}));
+}
+function versionHTML(){
+  if (VERS.length < 2) return '';
+  return `<div class="verpick"><label for="ver">Ver una versión anterior</label>
+    <div class="selwrap"><select id="ver">${VERS.map(x => `<option value="${esc(x.key)}"${x.key === CURV ? ' selected' : ''}>${esc(x.v)} · ${esc(corta(x.date))}${x.key ? '' : ' (actual)'}</option>`).join('')}</select>
+    <svg width="12" height="12" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3.2L5 7l4-3.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <p>Solo cambia lo que ves tú. Al recargar la página vuelve la versión actual.</p></div>`;
+}
+function oldbar(msg){
+  const x = VERS.find(x => x.key === CURV), el = $('oldbar');
+  el.hidden = !CURV && !msg;
+  el.innerHTML = (msg ? `<span>${esc(msg)}</span>` : CURV ? `<span>Estás viendo la <b>${esc(x.v)}</b>, del ${esc(fecha(x.date))}. Puede tener datos antiguos.</span>` : '')
+    + (CURV ? '<button type="button" data-now="1">Volver a la actual</button>' : '');
+}
+const getMD = url => fetch(url, {cache:'no-cache'}).then(r => { if (!r.ok) throw new Error('error ' + r.status); return r.text(); });
+function reset(){
+  TOOLS = []; CATS = []; ELIGE = []; ELIGE_LEAD = []; RUTAS = []; RUTAS_LEAD = []; GUIDE = []; ALIASES = [];
+  Object.keys(SEC).forEach(k => delete SEC[k]);
+}
+function showVersion(key){
+  getMD(key ? VERDIR + key + '.md' : SOURCE).then(text => {
+    reset(); build(text); CURV = key; if (!key) readVersions();
+    oldbar(); footer(); render(true);
+  }).catch(() => { oldbar(`No he podido abrir la ${key || 'versión actual'}. Sigues viendo la misma que antes.`); render(true); });
+}
+
 /* ---------- buzón de sugerencias ---------- */
 $('suggest').href =
   'mailto:' + SUGGEST_EMAIL +
@@ -629,7 +690,7 @@ function viewRutas(){
 function viewGuia(){
   const gs = GUIDE.filter(g => matchQ(g.hay));
   if (!gs.length) return ['', 0];
-  return [gs.map(g => groupHTML('g' + g.i, g.title, '', '', () => `<div class="prose">${md(g.lines)}</div>`, !!query.trim())).join(''), gs.length];
+  return [gs.map(g => groupHTML('g' + g.i, g.title, '', '', () => `${isLog(g) ? versionHTML() : ''}<div class="prose">${md(g.lines)}</div>`, !!query.trim())).join(''), gs.length];
 }
 
 function countText(n){
@@ -709,6 +770,7 @@ function bind(){
     render(true);
   });
   document.addEventListener('click', e => {
+    if (e.target.closest('[data-now]')){ showVersion(''); return; }
     const a = e.target.closest('a[data-sec]');
     if (a){ e.preventDefault(); goto(a.dataset.sec); return; }
     const g = e.target.closest('[data-g]');
@@ -718,6 +780,7 @@ function bind(){
     if (e.target.closest('[data-reset]')){ delete ORDER[sortKey()]; save(); render(false); return; }
     if (e.target.closest('[data-clear]')){ F.clear(); q.value = ''; query = ''; $('clearq').classList.remove('on'); render(true); }
   });
+  document.addEventListener('change', e => { if (e.target.id === 'ver') showVersion(e.target.value); });
   addEventListener('resize', measure);
   bindSort();
 }
@@ -824,10 +887,9 @@ function footer(){
 
 /* ---------- arranque ---------- */
 bind();
-fetch(SOURCE, {cache:'no-cache'})
-  .then(r => { if (!r.ok) throw new Error('error ' + r.status); return r.text(); })
+getMD(SOURCE)
   .then(text => {
-    build(text);
+    build(text); readVersions();
     if (!TOOLS.length){
       $('app').innerHTML = '<div class="empty">He leído <b>README.md</b>, pero no encuentro ninguna herramienta con el formato esperado. Revisa que cada línea empiece por «- [Nombre](https://…) — ».</div>';
       return;
