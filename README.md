@@ -46,7 +46,7 @@ Revisado el 15 de diciembre de 2026 · Próxima revisión: marzo de 2027
 | Ampliar o limpiar una foto pequeña | unlimited:waifu2x, sin subirla | Clipdrop, si además hay que borrar un objeto o corregir la luz |
 | Comprobar que un texto se lee sobre un color | WebAIM Contrast Checker | — |
 | Aligerar una imagen | Squoosh, sin subirla | TinyPNG, para lotes |
-| Unir, comprimir o convertir un PDF | PDF24 Tools | iLovePDF |
+| Unir, comprimir o convertir un PDF | BentoPDF, sin subirlo | PDF24 Tools |
 | Limpiar una voz grabada | Adobe Podcast | AudioMass, para recortes y volumen |
 | Programar Facebook e Instagram | Meta Business Suite | Metricool |
 | Programar LinkedIn o X | Buffer | — |
@@ -174,7 +174,8 @@ Revisado el 15 de diciembre de 2026 · Próxima revisión: marzo de 2027
 
 ### PDF y documentos
 
-- ★ [PDF24 Tools](https://tools.pdf24.org/es/) — une, divide, comprime, convierte, protege, rellena y aplica OCR a archivos PDF. Ejemplo: comprimir el PDF del menú mensual para enviarlo por correo. Gratis: sin límites declarados; servidores en la UE y borrado automático de los archivos en una hora · Registro: no · Sube archivos
+- ★ [BentoPDF](https://www.bentopdf.com/es) — une, divide, comprime, convierte, edita y aplica OCR a archivos PDF dentro del navegador, y convierte las fuentes en trazados. Ejemplo: convertir en trazados las fuentes de un cartel antes de enviarlo a imprenta. Gratis: sin límites de uso ni funciones de pago, según su web; con archivos muy grandes depende de la memoria de tu equipo; la licencia comercial es para quien lo integra en otro producto · Registro: no · Local (rev. 2026-12)
+- [PDF24 Tools](https://tools.pdf24.org/es/) — une, divide, comprime, convierte, protege, rellena y aplica OCR a archivos PDF. Ejemplo: comprimir el PDF del menú mensual para enviarlo por correo. Gratis: sin límites declarados; servidores en la UE y borrado automático de los archivos en una hora · Registro: no · Sube archivos
 - [iLovePDF](https://www.ilovepdf.com/es) — une, divide, comprime, convierte y desbloquea archivos PDF. Ejemplo: quitar la protección de permisos a un PDF propio para poder editarlo. Gratis: procesamiento limitado; en la mayoría de las herramientas, hasta 100 MB por tarea; el OCR, hasta 15 MB · Registro: no · Sube archivos (rev. 2026-12)
 
 ### Vídeo y audio
@@ -188,7 +189,7 @@ Revisado el 15 de diciembre de 2026 · Próxima revisión: marzo de 2027
 
 Encadenamientos habituales. Cada herramienta tiene su enlace y su límite en su categoría.
 
-1. **Leyenda o cartel bilingüe del menú.** Traductor de Softcatalà para el primer borrador → Corrector de Softcatalà, y Optimot o Cercaterm para las dudas → maqueta en Canva o Photopea → PDF24 para comprimir el PDF → QRCode Monkey en SVG si el cartel lleva QR.
+1. **Leyenda o cartel bilingüe del menú.** Traductor de Softcatalà para el primer borrador → Corrector de Softcatalà, y Optimot o Cercaterm para las dudas → maqueta en Canva o Photopea → BentoPDF para comprimir el PDF → QRCode Monkey en SVG si el cartel lleva QR.
 2. **Cartel con QR que se pueda medir.** Una página estable en la web → Campaign URL Builder con valores cortos (un enlace largo da un QR más denso) → QRCode Monkey en SVG → prueba el QR en dos móviles → PageSpeed Insights → Google Analytics para contar las visitas.
 3. **Encargo de diseño sin correos de ida y vuelta.** Google Forms con los campos pieza, medidas, idioma, textos definitivos y fecha → Trello para mover cada encargo de «pendiente» a «aprobado».
 4. **Vídeo vertical de 30 segundos.** Clips de Pexels y música de Pixabay → montaje en Clipchamp → voz limpia con Adobe Podcast → música recortada con 123apps → programación en Meta Business Suite.
@@ -254,6 +255,7 @@ Para avisar de un cambio, abre una incidencia (issue) con tres datos: la herrami
 
 Las versiones siguen el formato vX.Y: X cambia con el criterio o la estructura; Y, con las herramientas o los límites.
 
+- 2026-12-25 — v1.3 — BentoPDF entra como punto de partida para trabajar con PDF, porque lo hace dentro del navegador y sin subir los archivos; PDF24 Tools queda como segunda opción. En la web, este apartado permite ver las versiones anteriores. Total: 64 herramientas en 15 categorías.
 - 2026-12-15 — v1.2 — Revisión trimestral. Límites, registro o marcas corregidos en ChatGPT, Claude, Adobe Firefly, Bing Image Creator, Google Ads Transparency Center, Canva, Adobe Express, TinyPNG, Clipdrop, ezgif, Notion, Miro, Meta Business Suite, Metricool, DeepL, iLovePDF y 123apps. Looker Studio pasa a llamarse Data Studio y Campaign URL Builder cambia de dirección. Para quitar fondos, «Elige rápido» recomienda Adobe Firefly en lugar de Adobe Express. Motivos actualizados de remove.bg y Let's Enhance. Total: 63 herramientas en 15 categorías.
 - 2026-09-26 — v1.1 — Nueva categoría «Mejorar y ampliar fotos» con unlimited:waifu2x, Clipdrop e iLoveIMG, y su fila en «Elige rápido». Upscale.media, Let's Enhance y Upscayl pasan a «Fuera de la selección». Aviso sobre la ampliación con IA en «Privacidad». Total: 63 herramientas en 15 categorías.
 - 2026-09-24 — v1.0 — Primera publicación: 60 herramientas en 14 categorías, con elección rápida, rutas de trabajo y lista de descartes. Límites comprobados en webs oficiales, páginas de precios y centros de ayuda.
